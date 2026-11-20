@@ -12,3 +12,4 @@ __pycache__/
 .neowulf-stage-*/
 .picardwulf-backup-*/
 .DS_Store
+/.agents/
