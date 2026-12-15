@@ -221,3 +221,9 @@ Provider consent, explicit availability, persisted request budgets/backoff and s
 ## v1.0 S3 source checkpoint
 
 Release-v2 guards edition/date/disc conflicts, reports matching points with their contributions and keeps applied previews fixed. Verified sibling recordings can resolve compatible edition ties; missing evidence requires review. The curated 41-case synthetic corpus has 10 correct automatic proposals and 31 abstentions, with zero wrong assignments. BMAX runtime and safe media-save acceptance remain open. Unverified transliteration and missing full tracklists abstain. [S3 evidence and limits](docs/planning/S3-EXECUTION-2026-10-14.md).
+
+This offline Qt test exercises both the backup and identity checks using synthetic data.
+
+```sh
+QT_QPA_PLATFORM=offscreen python tests/qt_scheduler_probe.py --backup-only
+```

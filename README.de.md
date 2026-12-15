@@ -90,3 +90,9 @@ Anbieterfreigaben, klare Verfügbarkeitszustände, dauerhafte Anfragebudgets/War
 ## v1.0 S3 Quellcode-Zwischenstand
 
 Release-v2 prüft Editions-, Datums- und Disc-Konflikte, zeigt Matching-Punkte mit Beiträgen und hält angewendete Vorschauen fest. Verifizierte weitere Aufnahmen desselben Albums können kompatible Editionskonflikte auflösen; fehlende Belege erfordern Prüfung. Der kuratierte synthetische Korpus umfasst 41 Fälle: zehn korrekte automatische Vorschläge, 31 Enthaltungen und keine falsche Zuordnung. BMAX-Laufzeit und sichere Dateispeicherung bleiben offen. Ungeprüfte Transliteration und fehlende vollständige Tracklisten führen zur Enthaltung. [S3-Nachweise und Grenzen](docs/planning/S3-EXECUTION-2026-10-14.md).
+
+Dieser Qt-Test prüft Sicherung und Identitätsabgleich offline mit Testdaten.
+
+```sh
+QT_QPA_PLATFORM=offscreen python tests/qt_scheduler_probe.py --backup-only
+```

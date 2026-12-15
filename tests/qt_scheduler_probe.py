@@ -119,6 +119,7 @@ def backup_cases():
     app=QCoreApplication.instance() or QCoreApplication([])
     owner=threading.get_ident()
     saved=[]
+    checked=[]
     timer_ticks=[]
     for scenario in ('success','edited','renamed','disabled','failure','replacement','changed_on_disk'):
         with tempfile.TemporaryDirectory() as directory:
@@ -149,6 +150,7 @@ def backup_cases():
                 saved.append(scenario)
             def identity_check(*args,**kwargs):
                 assert threading.get_ident()!=owner
+                checked.append(scenario)
                 if scenario=='changed_on_disk':
                     raise workflow.UnsafeCandidate('synthetic original changed')
                 return True
@@ -166,13 +168,27 @@ def backup_cases():
                 tick=QTimer()
                 tick.timeout.connect(lambda:timer_ticks.append(time.monotonic()))
                 tick.start(10)
-                QTimer.singleShot(300,app.quit)
-                app.exec();tick.stop()
-                if not controller.stopped:controller._finish_backup()
+                # The controller timer is disabled to keep the probe offline.
+                # Pump both the backup and the pre-save identity reply on the GUI thread.
+                def advance():
+                    if not controller.stopped:
+                        controller._finish_backup()
+                    if controller._backup_wait is None:
+                        app.quit()
+                tick.timeout.connect(advance)
+                timeout=QTimer()
+                timeout.setSingleShot(True)
+                timeout.timeout.connect(app.quit)
+                timeout.start(5000)
+                app.exec()
+                tick.stop()
+                timeout.stop()
+                assert controller._backup_wait is None, ('backup timeout',scenario)
                 if scenario=='replacement':
                     assert (file.filename,id(file)) in controller.watches,'obsolete backup removed fresh watch'
             controller.stop();runner.stop()
             assert runner.wait_stopped(10)
+    assert checked==['success','changed_on_disk'],checked
     assert saved==['success'],saved
     assert len(timer_ticks)>=50,len(timer_ticks)
     print(json.dumps({'backup_scenarios':7,'saved_only_unmodified_identity':True,

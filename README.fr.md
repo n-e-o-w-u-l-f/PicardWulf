@@ -42,3 +42,9 @@ python -m unittest discover -s tests -v
 Le consentement par fournisseur, les états de disponibilité, les budgets et délais persistants ainsi que la gestion sûre des jetons sont implémentés. Les réponses incomplètes ne déclenchent aucune application automatique. Les sondes anonymes MusicBrainz/Deezer/iTunes et 145 tests passent ; les fournisseurs authentifiés et le fonctionnement sur BMAX restent à vérifier. Aucun nouvel abonnement.
 
 [S2 evidence / Nachweise](docs/planning/S2-EXECUTION-2026-10-14.md).
+
+Ce test Qt hors ligne vérifie la sauvegarde et l’identité avec des données synthétiques.
+
+```sh
+QT_QPA_PLATFORM=offscreen python tests/qt_scheduler_probe.py --backup-only
+```
